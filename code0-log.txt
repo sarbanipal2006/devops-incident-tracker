@@ -1,0 +1,18 @@
+Activity 1: Understanding server.js
+
+Task: Understand the basic Express server code.
+Prompt used: Asked Code0 to explain server.js line by line in simple words, without changing the code.
+Challenge: Code0 could not find the file in my workspace, so I pasted the code directly into the chat.
+My verification: I ran the server and opened http://localhost:5000 in the browser.
+Outcome: The API message was displayed, and I understood what each line of the server does.
+Screenshot: screenshots/code0-1-explain-part1.png
+
+Activity 2: Understanding a MongoDB connection error
+
+Task: Understand the "querySrv ECONNREFUSED" error.
+Prompt used: Asked Code0 to explain the cause of the error in simple words.
+Code0 response: The DNS lookup for the MongoDB Atlas address was refused; it was not a username or password problem.
+My action: I set the DNS servers to 8.8.8.8 and 1.1.1.1 in server.js (I applied this before asking Code0).
+My verification: I restarted the server. The DNS error was gone, then I fixed a separate authentication error.
+Outcome: The terminal showed "MongoDB connected".
+Screenshot: screenshots/code0-2-dns-error.png
