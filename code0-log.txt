@@ -16,3 +16,13 @@ My action: I set the DNS servers to 8.8.8.8 and 1.1.1.1 in server.js (I applied 
 My verification: I restarted the server. The DNS error was gone, then I fixed a separate authentication error.
 Outcome: The terminal showed "MongoDB connected".
 Screenshot: screenshots/code0-2-dns-error.png
+
+Activity 3: Security and bug review of the incident routes
+
+Task: Review routes/incidents.js for security problems and bugs.
+Prompt used: Pasted the route code and asked Code0 to list security issues and bugs without changing any code.
+Code0 response: No confirmed exploitable vulnerability. It listed 3 issues: /stats loads all incidents into memory, assigned users might be able to set any status, and the page number has no upper limit.
+My verification: I checked each finding against my code. The status issue was a false positive, because the Incident schema restricts status with an enum. I confirmed it by sending status "Hacked", and the API rejected it with {"message":"Invalid data"} (400). The other two findings were valid.
+My action: I capped the page number at 1000. I left /stats as it is, because the data size is small, and listed it as a known limitation.
+Outcome: One real fix, one false positive confirmed by testing, one limitation documented.
+Screenshots: screenshots/code0-3-review.png, screenshots/status-enum-test.png

@@ -47,7 +47,7 @@ router.get("/", handle(async (req, res) => {
     const safe = String(search).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     filter.title = { $regex: safe, $options: "i" };
   }
-  const page = Math.max(Number(req.query.page) || 1, 1);
+  const page = Math.min(Math.max(Number(req.query.page) || 1, 1), 1000);
   const [items, total] = await Promise.all([
     Incident.find(filter).populate("assignedTo", "name").sort("-createdAt").skip((page - 1) * 10).limit(10),
     Incident.countDocuments(filter),
