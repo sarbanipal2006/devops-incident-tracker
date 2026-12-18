@@ -5,7 +5,7 @@ Prompt used: Asked Code0 to explain server.js line by line in simple words, with
 Challenge: Code0 could not find the file in my workspace, so I pasted the code directly into the chat.
 My verification: I ran the server and opened http://localhost:5000 in the browser.
 Outcome: The API message was displayed, and I understood what each line of the server does.
-Screenshot: screenshots/code0-1-explain-part1.png
+Screenshots: screenshots/code0-1-explain-part1.jpeg, screenshots/code0-1-explain-part2.jpeg, screenshots/code0-1-explain-part3.jpeg
 
 Activity 2: Understanding a MongoDB connection error
 
@@ -15,7 +15,7 @@ Code0 response: The DNS lookup for the MongoDB Atlas address was refused; it was
 My action: I set the DNS servers to 8.8.8.8 and 1.1.1.1 in server.js (I applied this before asking Code0).
 My verification: I restarted the server. The DNS error was gone, then I fixed a separate authentication error.
 Outcome: The terminal showed "MongoDB connected".
-Screenshot: screenshots/code0-2-dns-error.png
+Screenshots: screenshots/code0-2-dns-error.jpeg, screenshots/mongodb-connected.jpeg
 
 Activity 3: Security and bug review of the incident routes
 
@@ -25,7 +25,7 @@ Code0 response: No confirmed exploitable vulnerability. It listed 3 issues: /sta
 My verification: I checked each finding against my code. The status issue was a false positive, because the Incident schema restricts status with an enum. I confirmed it by sending status "Hacked", and the API rejected it with {"message":"Invalid data"} (400). The other two findings were valid.
 My action: I capped the page number at 1000. I left /stats as it is, because the data size is small, and listed it as a known limitation.
 Outcome: One real fix, one false positive confirmed by testing, one limitation documented.
-Screenshots: screenshots/code0-3-review.png, screenshots/status-enum-test.png
+Screenshot: screenshots/code0-3-review.jpeg
 
 Activity 4: Security review of login and register
 
@@ -35,4 +35,4 @@ Code0 response: Overall risk moderate. It flagged a weak or missing JWT_SECRET, 
 My verification: I checked each point against my code. The email finding was a false positive, because the User schema lowercases and trims emails. I confirmed it by registering TEST@EXAMPLE.COM and getting "Email already registered" (409). My JWT secret is a 32-byte random value stored only in .env, which is excluded from Git.
 My action: No code change was needed.
 Outcome: Two valid points (rate limiting and email enumeration) are listed as known limitations. One false positive was confirmed by testing.
-Screenshots: screenshots/code0-4-auth-review.png, screenshots/email-case-test.png
+Screenshots: screenshots/code0-4-auth-review.jpeg, screenshots/email-case-test.jpeg
