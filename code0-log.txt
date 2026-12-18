@@ -26,3 +26,13 @@ My verification: I checked each finding against my code. The status issue was a 
 My action: I capped the page number at 1000. I left /stats as it is, because the data size is small, and listed it as a known limitation.
 Outcome: One real fix, one false positive confirmed by testing, one limitation documented.
 Screenshots: screenshots/code0-3-review.png, screenshots/status-enum-test.png
+
+Activity 4: Security review of login and register
+
+Task: Review routes/auth.js for security problems and bugs.
+Prompt used: Pasted the route code and asked Code0 to list security issues without changing any code.
+Code0 response: Overall risk moderate. It flagged a weak or missing JWT_SECRET, no rate limiting, inconsistent email handling between register and login, and a 409 response that reveals whether an email exists.
+My verification: I checked each point against my code. The email finding was a false positive, because the User schema lowercases and trims emails. I confirmed it by registering TEST@EXAMPLE.COM and getting "Email already registered" (409). My JWT secret is a 32-byte random value stored only in .env, which is excluded from Git.
+My action: No code change was needed.
+Outcome: Two valid points (rate limiting and email enumeration) are listed as known limitations. One false positive was confirmed by testing.
+Screenshots: screenshots/code0-4-auth-review.png, screenshots/email-case-test.png
