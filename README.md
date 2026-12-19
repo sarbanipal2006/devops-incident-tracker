@@ -2,6 +2,14 @@
 
 A full-stack web application where a team can report, assign and resolve DevOps incidents. It is built with the MERN stack (MongoDB, Express.js, React, Node.js) as part of the Frigga Cloud Software Developer Intern assignment.
 
+## Live demo
+- **App:** https://devops-incident-tracker-gamma.vercel.app
+- **API:** https://devops-incident-tracker.onrender.com
+
+The API runs on Render's free plan, so the first request after a period of inactivity can take up to a minute while the server wakes up.
+
+Demo login: register a new user on the app. New users get the Developer role.
+
 ## Problem it solves
 When a server or an application has a problem, teams often track it in chats and spreadsheets, and nobody knows who is handling what. This app gives the team one place to report an incident, set its severity, assign it to a developer, track its status, and see a history of every change.
 
