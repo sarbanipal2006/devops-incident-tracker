@@ -145,6 +145,9 @@ Code0 flagged a weak JWT secret, missing rate limiting, inconsistent email handl
 ![Email test](screenshots/email-case-test.jpeg)
 
 ## Testing
+Automated API tests: run `npm test` in the server folder (Jest and Supertest, 10 tests, using a separate test database called incidentdb_test, so real data is never touched).
+
+![API tests passing](screenshots/api-tests-passed.jpg)
 I tested the main workflows manually through the app and with API calls:
 - Register and login, including a duplicate email (409) and a wrong password (401)
 - Role checks: a Developer cannot delete incidents or see other users' incidents
@@ -157,6 +160,5 @@ I tested the main workflows manually through the app and with API calls:
 - The register endpoint reveals whether an email is already registered
 - The JWT token is stored in `localStorage`
 - The `/stats` endpoint loads all visible incidents into memory
-- No automated tests yet
 - No email notifications or real-time updates
 - No password reset
